@@ -1,9 +1,11 @@
 import React from 'react'
-
+import Nabvar from '../component/Navbar'
+import Header from '../component/Header'
 const Home = () => {
   return (
     <div>
-      <h1>Home</h1>
+      <Nabvar />
+      <Header/>
     </div>
   )
 }

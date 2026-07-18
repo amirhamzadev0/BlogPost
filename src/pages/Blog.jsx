@@ -5,6 +5,7 @@ import { div } from 'motion/react-client'
 import Nabvar from '../component/Navbar'
 import moment from 'moment';
 import Footer from '../component/Footer'
+import Loader from '../component/Loader'
 const Blog = () => {
   const { id } = useParams()
   const [data, setdata] = useState(null);
@@ -91,7 +92,9 @@ const Blog = () => {
       </div>
       <Footer/>
     </div>
-  ) : <div>loading screen</div>
+  ) : <div>
+    <Loader/>
+  </div>
 }
 
 export default Blog

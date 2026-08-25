@@ -1,12 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import { blog_data } from '../../assets/assets';
 import BlogTableitem from '../../component/admin/BlogTableitem';
+import { useAppContext } from '../../context/AppContext';
+import toast from 'react-hot-toast';
 
 const Listblog = () => {
   const [blogs,setblogs]=useState([]);
-
+const {axios}=useAppContext()
       const fetchBlogs=async()=>{
-        setblogs(blog_data)
+        try {
+            const {data}=await axios.get("/api/admin/blogs")
+            if(data.success){
+                setblogs(data.blogs)
+            }else{
+                toast.error(data.message)
+            }
+        } catch (error) {
+            toast.error(error.message)
+            
+        }
       }
       useEffect(()=>{
         fetchBlogs()

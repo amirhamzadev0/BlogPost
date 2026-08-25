@@ -6,22 +6,52 @@ import Nabvar from '../component/Navbar'
 import moment from 'moment';
 import Footer from '../component/Footer'
 import Loader from '../component/Loader'
+import { useAppContext } from '../context/AppContext'
+import toast from 'react-hot-toast'
 const Blog = () => {
   const { id } = useParams()
+  const {axios}=useAppContext();
+
   const [data, setdata] = useState(null);
   const [comment, setcomment] = useState([]);
   const [name, setname] = useState("");
   const [content, setcontent] = useState("");
 
   const fetchblogdata = async () => {
-    const data = blog_data.find((item) => item._id === id)
-    setdata(data);
+    try {
+      const {data}=await axios.get(`/api/blog/${id}`)
+      data.success?setdata(data.blog):toast.error(data.message)
+    } catch (error) {
+     toast.error(error.message) 
+    }
   }
   const fetchcomments=async()=>{
-    setcomment(comments_data)
+    try {
+      const {data}=await axios.post("api/blog/comments",{blogId:id})
+      if(data.success){
+        setcomment(data.comment);
+      }else{
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
   }
   const addComment=async ()=>{
     e.preventDefault();
+    try {
+      const {data}=await axios.post("api/blog/add-comment",{blogId:id,name,content})
+      if(data.success){
+        toast.success(data.message)
+        setname("")
+        setcontent("")
+
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
   }
   useEffect(() => {
     fetchcomments();

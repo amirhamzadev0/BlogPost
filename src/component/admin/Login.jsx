@@ -1,11 +1,33 @@
 import React, { useState } from 'react'
+import { useAppContext } from '../../context/AppContext'
+import toast from 'react-hot-toast';
 
 const Login = () => {
+    const {axios,settoken}=useAppContext();
     const [email,setemail]=useState("")
     const [password,setpassword]=useState("")
 
+    const setAuthHeader = (value) => {
+        if (value) {
+            axios.defaults.headers.common["Authorization"] = value.startsWith("Bearer ") ? value : `Bearer ${value}`;
+        }
+    };
+
     const handleSubmit=async(e)=>{
-        e.preventDefault()
+        e.preventDefault();
+        try {
+                        const {data}=await axios.post("api/admin/login",{email,password});
+            if(data.success){
+                settoken(data.token)
+                localStorage.setItem("token",data.token)
+                            setAuthHeader(data.token); }
+                else{
+                    toast.error(data.message)
+                }
+        } catch (error) {
+            toast.error(error.message)
+        }
+        
     }
   return (
     <div className='flex items-center justify-center h-screen'>

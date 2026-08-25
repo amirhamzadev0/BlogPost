@@ -34,7 +34,7 @@ const Footer = () => {
             </div>
             <p className='py-4 text-center text-sm ms:text-base
        text-gray-500/80'>
-                Made by amirhmazdev0 with love </p>
+                Made with love </p>
         </div>
     )
 }
